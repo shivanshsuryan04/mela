@@ -385,6 +385,21 @@ mela/
 - Searching a participant by phone number searches the saved answers text, so it is a simple text match.
 - SQLite and `uploads/` live on the disk of the machine that runs the app, so data stays on that machine.
 
+## Demo video
+
+Watch the full walkthrough (about 4 minutes): [Mela demo video](https://drive.google.com/file/d/1cljA8ZDrNoMk5Q2zEXY0HYVpzOuXcDZ9/view?usp=sharing)
+
+What the video shows, in order:
+
+1. Organization sign-up with a logo
+2. Creating an event with a banner and logo
+3. Building the landing page: colour, font, sections, reorder and preview
+4. Building the registration form: field types, required fields and options
+5. Setting ticket categories, seat limits and registration dates
+6. Publishing the event and copying the public link
+7. Registering as a visitor and seeing the confirmation page
+8. Viewing participants, searching, filtering and exporting to CSV
+
 ---
 
 Made by **Shivansh Suryan** | [GitHub](https://github.com/shivanshsuryan04) | [LinkedIn](https://www.linkedin.com/in/shivanshsuryan04)
