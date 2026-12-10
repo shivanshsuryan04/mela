@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+<%- include('partials/event_head', { step }) %>
+
+<form method="get" class="card filters">
+  <div class="field"><label for="q">Search</label>
+    <input id="q" name="q" value="<%= filters.q || '' %>" placeholder="Name, email or phone"></div>
+  <div class="field"><label for="ticket">Ticket</label>
+    <select id="ticket" name="ticket">
+      <option value="">All</option>
+      <% tickets.forEach(t => { %><option value="<%= t.id %>" <%= String(t.id) === filters.ticket ? 'selected' : '' %>><%= t.name %></option><% }) %>
+    </select></div>
+  <div class="field"><label for="from">From</label><input id="from" type="date" name="from" value="<%= filters.from || '' %>"></div>
+  <div class="field"><label for="to">To</label><input id="to" type="date" name="to" value="<%= filters.to || '' %>"></div>
+  <button class="btn primary">Filter</button>
+  <a class="btn" href="/events/<%= event.id %>/participants">Clear</a>
+</form>
+
+<div class="row between wrap-row">
+  <h2><%= participants.length %> participant<%= participants.length === 1 ? '' : 's' %></h2>
+  <a class="btn" href="/events/<%= event.id %>/participants/export?<%= exportQuery %>">Export CSV</a>
+</div>
+
+<% if (participants.length === 0) { %>
+  <p class="empty">No participants match. Once people register through your public link they show up here.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Registration ID</th><th>Name</th><th>Email</th><th>Ticket</th><th>Registered</th></tr></thead>
+      <tbody>
+        <% participants.forEach(p => { %>
+          <tr>
+            <td><a href="/events/<%= event.id %>/participants/<%= p.id %>"><%= p.reg_code %></a></td>
+            <td><%= p.name %></td><td><%= p.email %></td><td><%= p.ticket_name %></td><td><%= p.created_at %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

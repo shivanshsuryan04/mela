@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<%- include('partials/event_head', { step }) %>
+<p><a href="/events/<%= event.id %>/participants">Back to participants</a></p>
+<div class="card">
+  <h2><%= participant.name %></h2>
+  <dl class="details">
+    <dt>Registration ID</dt><dd><%= participant.reg_code %></dd>
+    <dt>Email</dt><dd><%= participant.email %></dd>
+    <dt>Ticket</dt><dd><%= participant.ticket_name %></dd>
+    <dt>Registered at</dt><dd><%= participant.created_at %></dd>
+    <% Object.keys(answers).forEach(label => { %>
+      <dt><%= label %></dt><dd><%= answers[label] %></dd>
+    <% }) %>
+  </dl>
+</div>
+<%- include('partials/footer') %>
