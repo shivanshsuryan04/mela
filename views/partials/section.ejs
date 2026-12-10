@@ -1,0 +1,27 @@
+<% const rows = h.lines(s.body); %>
+<% if (rows.length || s.image) { %>
+<section class="block" id="section-<%= s.id %>">
+  <h2><%= s.title %></h2>
+  <% if (s.image) { %><img class="block-img" src="<%= s.image %>" alt=""><% } %>
+
+  <% if (s.type === 'schedule') { %>
+    <ol class="timeline">
+      <% rows.forEach(r => { %><li><b><%= r[0] %></b><span><%= r[1] || '' %></span></li><% }) %>
+    </ol>
+  <% } else if (s.type === 'speakers') { %>
+    <div class="people">
+      <% rows.forEach(r => { %><div class="person"><strong><%= r[0] %></strong><span><%= r[1] || '' %></span></div><% }) %>
+    </div>
+  <% } else if (s.type === 'sponsors') { %>
+    <div class="chips">
+      <% rows.forEach(r => { %><span class="chip"><%= r[0] %><% if (r[1]) { %> (<%= r[1] %>)<% } %></span><% }) %>
+    </div>
+  <% } else if (s.type === 'faqs') { %>
+    <% rows.forEach(r => { %>
+      <details><summary><%= r[0] %></summary><p><%= r[1] || '' %></p></details>
+    <% }) %>
+  <% } else { %>
+    <% rows.forEach(r => { %><p><%= r.join(' | ') %></p><% }) %>
+  <% } %>
+</section>
+<% } %>

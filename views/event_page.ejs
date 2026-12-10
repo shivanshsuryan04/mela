@@ -1,0 +1,77 @@
+<%- include('partials/header', { bare: true, metaDescription: event.description.slice(0, 150), ogImage: event.banner }) %>
+<div class="public tpl-<%= event.template %>" style="--accent: <%= event.theme_color %>; --font: <%= h.FONTS[event.font] %>;">
+
+  <% if (preview) { %>
+    <div class="notice-bar">Preview only. Visitors will see this page once you publish. <a href="/events/<%= event.id %>/page">Back to the builder</a></div>
+  <% } %>
+  <% if (event.status === 'cancelled') { %>
+    <div class="notice-bar cancelled">This event has been cancelled.</div>
+  <% } %>
+
+  <header class="hero" <% if (event.banner) { %>style="background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url('<%= event.banner %>')"<% } %>>
+    <div class="public-wrap hero-inner">
+      <% if (event.logo) { %><img class="hero-logo" src="<%= event.logo %>" alt=""><% } %>
+      <p class="hero-meta"><%= event.category %> by <%= event.org_name %></p>
+      <h1><%= event.headline || event.name %></h1>
+      <p class="hero-meta">
+        <%= h.formatDate(event.event_date) %>, <%= h.formatTime(event.start_time) %> to <%= h.formatTime(event.end_time) %><br>
+        <%= event.mode === 'online' ? 'Online: ' : '' %><%= event.venue %>
+      </p>
+      <a class="hero-btn" href="#register">Register</a>
+    </div>
+  </header>
+
+  <div class="public-wrap public-grid">
+    <div>
+      <% if (event.highlights) { %>
+        <ul class="highlights">
+          <% h.lines(event.highlights).forEach(r => { %><li><%= r.join(' | ') %></li><% }) %>
+        </ul>
+      <% } %>
+
+      <% sections.forEach(s => { %><%- include('partials/section', { s }) %><% }) %>
+
+      <section class="block">
+        <h2>Organized by <%= event.organizer_name %></h2>
+        <p><a href="mailto:<%= event.contact_email %>"><%= event.contact_email %></a><% if (event.contact_phone) { %> | <%= event.contact_phone %><% } %></p>
+      </section>
+    </div>
+
+    <aside class="register-card" id="register">
+      <h2>Register</h2>
+
+      <% if (!state.open) { %>
+        <p class="closed-note"><%= state.message %></p>
+      <% } else { %>
+        <p class="muted"><%= seats.left %> seat<%= seats.left === 1 ? '' : 's' %> left</p>
+      <% } %>
+
+      <%- include('partials/errors', { errors }) %>
+
+      <form method="post" action="/event/<%= event.slug %>/register">
+        <fieldset <%= (!state.open || preview) ? 'disabled' : '' %>>
+          <div class="field"><label for="name">Full name <em>(required)</em></label>
+            <input id="name" name="name" value="<%= values.name || '' %>" required></div>
+          <div class="field"><label for="email">Email <em>(required)</em></label>
+            <input id="email" type="email" name="email" value="<%= values.email || '' %>" required></div>
+
+          <% fields.forEach(f => { %><%- include('partials/field', { f, values }) %><% }) %>
+
+          <div class="field">
+            <label>Ticket category <em>(required)</em></label>
+            <% seats.tickets.forEach(t => { %>
+              <label class="ticket-pick <%= t.available < 1 ? 'soldout' : '' %>">
+                <input type="radio" name="ticket" value="<%= t.id %>" <%= String(t.id) === values.ticket ? 'checked' : '' %> <%= t.available < 1 ? 'disabled' : '' %> required>
+                <span><%= t.name %></span>
+                <small><%= t.available < 1 ? 'Sold out' : t.available + ' left' %></small>
+              </label>
+            <% }) %>
+          </div>
+
+          <button class="submit-btn">Complete registration</button>
+        </fieldset>
+      </form>
+    </aside>
+  </div>
+</div>
+<%- include('partials/footer', { bare: true }) %>

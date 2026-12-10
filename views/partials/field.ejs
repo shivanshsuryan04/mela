@@ -1,0 +1,34 @@
+<%
+  const key = 'f_' + f.id;
+  const v = values[key] === undefined ? '' : values[key];
+  const opts = h.optionsOf(f);
+  const inputType = { text: 'text', email: 'email', phone: 'tel', number: 'number', date: 'date' }[f.type];
+%>
+<div class="field">
+  <label for="<%= key %>"><%= f.label %><% if (f.required) { %> <em>(required)</em><% } %></label>
+  <% if (f.type === 'textarea') { %>
+    <textarea id="<%= key %>" name="<%= key %>" rows="3" <%= f.required ? 'required' : '' %>><%= v %></textarea>
+  <% } else if (f.type === 'dropdown') { %>
+    <select id="<%= key %>" name="<%= key %>" <%= f.required ? 'required' : '' %>>
+      <option value="">Select one</option>
+      <% opts.forEach(o => { %><option <%= v === o ? 'selected' : '' %>><%= o %></option><% }) %>
+    </select>
+  <% } else if (f.type === 'radio') { %>
+    <div class="choices">
+      <% opts.forEach(o => { %>
+        <label class="choice"><input type="radio" name="<%= key %>" value="<%= o %>" <%= v === o ? 'checked' : '' %> <%= f.required ? 'required' : '' %>> <%= o %></label>
+      <% }) %>
+    </div>
+  <% } else if (f.type === 'checkbox') { %>
+    <div class="choices">
+      <% opts.forEach(o => { %>
+        <label class="choice"><input type="checkbox" name="<%= key %>" value="<%= o %>" <%= [].concat(v).includes(o) ? 'checked' : '' %>> <%= o %></label>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <input id="<%= key %>" type="<%= inputType %>" name="<%= key %>" value="<%= v %>"
+      <%= f.required ? 'required' : '' %>
+      <% if (f.type === 'phone') { %>pattern="\+?[0-9\s\-]{10,15}" title="10 to 15 digits"<% } %>
+      <% if (f.type === 'number') { %>step="any"<% } %>>
+  <% } %>
+</div>
