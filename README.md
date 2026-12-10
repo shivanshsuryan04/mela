@@ -6,7 +6,7 @@ Create an event, build its public landing page without code, collect sign-ups wi
 
 **Built with:** Node.js, Express 4, SQLite (better-sqlite3), EJS templates, plain CSS
 
-**Quick links:** [Setup](#getting-started) | [Features](#features) | [Database](#database-design) | [Security](#security) | [Live demo and video](#live-demo-and-video)
+**Quick links:** [Setup](#getting-started) | [Features](#features) | [Database](#database-design) | [Security](#security)
 
 ---
 
@@ -25,8 +25,6 @@ Create an event, build its public landing page without code, collect sign-ups wi
 11. [Assumptions](#assumptions)
 12. [Skipped features](#skipped-features)
 13. [Known issues](#known-issues)
-14. [Deployment notes](#deployment-notes)
-15. [Live demo and video](#live-demo-and-video)
 
 ---
 
@@ -385,8 +383,8 @@ mela/
 - Uploaded images stay on disk after an event is deleted.
 - "Registered at" times are shown in UTC.
 - Searching a participant by phone number searches the saved answers text, so it is a simple text match.
-- SQLite and `uploads/` live on the server disk. See the next section.
+- SQLite and `uploads/` live on the disk of the machine that runs the app, so data stays on that machine.
 
 ---
 
-Made by **Shivansh Suryan** | [GitHub](https://github.com/shivanshsuryan04) | [LinkedIn](https://www.linkedin.com/in/shivanshsuryan04)
+Made by **Your Name** | [GitHub](https://github.com/your-username) | [LinkedIn](https://www.linkedin.com/in/your-profile)
