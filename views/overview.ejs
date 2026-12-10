@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<%- include('partials/event_head', { step }) %>
+
+<div class="stats">
+  <div class="stat"><b><%= seats.total %></b><span>Registrations</span></div>
+  <div class="stat"><b><%= seats.left %></b><span>Seats remaining</span></div>
+  <div class="stat"><b><%= event.max_registrations || 'No cap' %></b><span>Maximum for the event</span></div>
+</div>
+
+<div class="card">
+  <h2>Publish</h2>
+  <% if (event.status === 'draft') { %>
+    <p>This event is a draft, so only you can see it. Use Preview to check the page, then publish.</p>
+  <% } else { %>
+    <p>Public link: <a href="<%= publicUrl %>" target="_blank"><%= publicUrl %></a></p>
+  <% } %>
+  <div class="row wrap-row">
+    <a class="btn" href="/events/<%= event.id %>/preview" target="_blank">Preview page</a>
+    <% const actions = {
+      draft: [['publish', 'Publish', 'primary']],
+      published: [['close', 'Close registrations', ''], ['unpublish', 'Unpublish', ''], ['cancel', 'Cancel event', 'danger']],
+      closed: [['reopen', 'Reopen registrations', 'primary'], ['unpublish', 'Unpublish', ''], ['cancel', 'Cancel event', 'danger']],
+      cancelled: [['unpublish', 'Move back to draft', '']]
+    }; %>
+    <% actions[event.status].forEach(a => { %>
+      <form method="post" action="/events/<%= event.id %>/status" <% if (a[0] === 'cancel') { %>onsubmit="return confirm('Cancel this event? Visitors will see a cancelled notice.')"<% } %>>
+        <input type="hidden" name="action" value="<%= a[0] %>">
+        <button class="btn <%= a[2] %>"><%= a[1] %></button>
+      </form>
+    <% }) %>
+  </div>
+</div>
+
+<h2>Registrations by ticket</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Ticket</th><th>Registered</th><th>Quantity</th><th>Left</th></tr></thead>
+    <tbody>
+      <% seats.tickets.forEach(t => { %>
+        <tr><td><%= t.name %></td><td><%= t.sold %></td><td><%= t.quantity %></td><td><%= t.available %></td></tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<h2>Registrations per day</h2>
+<% if (perDay.length === 0) { %>
+  <p class="empty">No registrations yet.</p>
+<% } else { %>
+  <div class="bars">
+    <% perDay.forEach(d => { %>
+      <div class="bar-row"><span><%= d.day %></span><div><i style="width: <%= Math.round(d.n / busiest * 100) %>%"></i></div><b><%= d.n %></b></div>
+    <% }) %>
+  </div>
+<% } %>
+
+<div class="card danger-zone">
+  <h2>Delete event</h2>
+  <p>This removes the event, its page, its form and every registration. It cannot be undone.</p>
+  <form method="post" action="/events/<%= event.id %>/delete" onsubmit="return confirm('Delete this event and all its registrations?')">
+    <button class="btn danger">Delete event</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

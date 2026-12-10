@@ -1,0 +1,24 @@
+<div class="event-head">
+  <div class="row between wrap-row">
+    <div>
+      <h1><%= event.name %></h1>
+      <p class="muted"><%= h.formatDate(event.event_date) %>, <%= h.formatTime(event.start_time) %> at <%= event.venue %></p>
+    </div>
+    <span class="badge <%= event.status %>"><%= event.status === 'draft' ? 'Draft' : event.status.charAt(0).toUpperCase() + event.status.slice(1) %></span>
+  </div>
+  <%
+    const steps = [
+      ['details', 'Details', '/edit'],
+      ['page', 'Landing page', '/page'],
+      ['form', 'Form', '/form'],
+      ['tickets', 'Tickets', '/tickets'],
+      ['publish', 'Publish', ''],
+      ['participants', 'Participants', '/participants']
+    ];
+  %>
+  <nav class="steps">
+    <% steps.forEach((s, i) => { %>
+      <a href="/events/<%= event.id %><%= s[2] %>" class="<%= step === s[0] ? 'on' : '' %>"><b><%= i + 1 %></b><%= s[1] %></a>
+    <% }) %>
+  </nav>
+</div>
