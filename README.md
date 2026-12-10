@@ -402,4 +402,4 @@ The video walks through: organization sign-up, create event, build the landing p
 
 ---
 
-Made by **Your Name** | [GitHub](https://github.com/your-username) | [LinkedIn](https://www.linkedin.com/in/your-profile)
+Made by **Shivansh Suryan** | [GitHub](https://github.com/shivanshsuryan04) | [LinkedIn](https://www.linkedin.com/in/shivanshsuryan04)
