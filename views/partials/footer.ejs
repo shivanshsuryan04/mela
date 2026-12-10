@@ -1,0 +1,45 @@
+<% if (!locals.bare) { %>
+</main>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="foot-logo" href="/"><img src="/img/logo.svg" alt="" width="40" height="40">mela</a>
+      <p>Event pages and free sign-ups for clubs, colleges and small teams. Pick a date, build the page, fill the hall.</p>
+    </div>
+    <div>
+      <h4>Organizers</h4>
+      <ul>
+        <% if (org) { %>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/events/new">Create an event</a></li>
+        <% } else { %>
+          <li><a href="/signup">Create an account</a></li>
+          <li><a href="/login">Log in</a></li>
+        <% } %>
+      </ul>
+    </div>
+    <div>
+      <h4>Visitors</h4>
+      <ul>
+        <li><a href="/#happening">Upcoming events</a></li>
+        <li>No account needed, just open an event link and register.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Under the hood</h4>
+      <ul>
+        <li>Node.js and Express</li>
+        <li>EJS pages</li>
+        <li>SQLite database</li>
+        <li>Plain CSS, no framework</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>&copy; <%= new Date().getFullYear() %> Mela. Every registration is free.</span>
+    <span>Built as a full-stack practice project.</span>
+  </div>
+</footer>
+<% } %>
+</body>
+</html>

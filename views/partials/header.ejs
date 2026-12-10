@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= locals.title ? title + ' | Mela' : 'Mela' %></title>
+  <meta name="description" content="<%= locals.metaDescription || 'Mela helps clubs and small organizations build an event page and collect free registrations.' %>">
+  <meta name="theme-color" content="#0e6b6f">
+  <meta property="og:title" content="<%= locals.title || 'Mela' %>">
+  <meta property="og:description" content="<%= locals.metaDescription || 'Build an event page and collect free registrations.' %>">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="<%= locals.ogImage || '/img/logo.svg' %>">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+<% if (!locals.bare) { %>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><img src="/img/logo.svg" alt="" width="34" height="34">mela</a>
+    <nav class="menu">
+      <% if (org) { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/events/new">New event</a>
+        <span class="who">
+          <% if (org.logo) { %><img src="<%= org.logo %>" alt=""><% } %>
+          <%= org.name %>
+        </span>
+        <form method="post" action="/logout"><button class="link-btn">Log out</button></form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a class="btn small primary" href="/signup">Sign up</a>
+      <% } %>
+    </nav>
+  </div>
+  <div class="bunting" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<% } %>
+<% if (flash) { %>
+  <div class="flash <%= flash.type %>"><%= flash.message %></div>
+<% } %>
