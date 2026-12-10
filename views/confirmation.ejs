@@ -1,0 +1,24 @@
+<%- include('partials/header', { bare: true }) %>
+<div class="public tpl-<%= event.template %>" style="--accent: <%= event.theme_color %>; --font: <%= h.FONTS[event.font] %>;">
+  <div class="confirm-wrap">
+    <p class="confirm-lead">You are in, <%= registration.name %>.</p>
+    <div class="pass">
+      <div class="pass-top">
+        <span><%= event.category %></span>
+        <strong><%= event.name %></strong>
+      </div>
+      <dl class="details">
+        <dt>Registration ID</dt><dd class="code"><%= registration.reg_code %></dd>
+        <dt>Ticket</dt><dd><%= registration.ticket_name %></dd>
+        <dt>Date</dt><dd><%= h.formatDate(event.event_date) %>, <%= h.formatTime(event.start_time) %> to <%= h.formatTime(event.end_time) %></dd>
+        <dt>Venue</dt><dd><%= event.venue %></dd>
+        <% Object.keys(answers).forEach(label => { %>
+          <dt><%= label %></dt><dd><%= answers[label] %></dd>
+        <% }) %>
+      </dl>
+    </div>
+    <p class="muted">A confirmation email has been sent to <%= registration.email %>. Keep your registration ID handy on the day.</p>
+    <p><a class="btn" href="/event/<%= event.slug %>">Back to the event page</a></p>
+  </div>
+</div>
+<%- include('partials/footer', { bare: true }) %>
