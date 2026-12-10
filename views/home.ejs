@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+<section class="intro">
+  <div>
+    <h1>Every fest needs a page people can actually sign up on.</h1>
+    <p>Mela gives college clubs and small organizations a public page, a sign-up form and a seat counter for every event. Free registrations only, no payment setup.</p>
+    <p class="row"><a class="btn primary" href="/signup">Create an account</a><a class="btn" href="/login">Log in</a></p>
+  </div>
+  <div class="stub" aria-hidden="true">
+    <div class="stub-top">Admit one</div>
+    <div class="stub-main">
+      <strong>Your event name</strong>
+      <span>Date, time and venue</span>
+      <span class="seats">42 seats left</span>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>From a date on the calendar to a full hall</h2>
+  <ol class="how-list">
+    <li><b>1</b><strong>Sign up your club</strong><p>One account for your organization, with your logo and a short description.</p></li>
+    <li><b>2</b><strong>Create the event</strong><p>Name, date, time, venue, banner. Takes about two minutes.</p></li>
+    <li><b>3</b><strong>Build the page</strong><p>Pick a layout and colour, then stack sections like schedule, speakers and FAQs.</p></li>
+    <li><b>4</b><strong>Ask what you need</strong><p>Choose the questions on the form and set ticket categories with seat limits.</p></li>
+    <li><b>5</b><strong>Share the link</strong><p>Publish, send the link, and watch the registrations arrive.</p></li>
+  </ol>
+</section>
+
+<section class="features">
+  <h2>What you get</h2>
+  <div class="feature-grid">
+    <div class="feature pink"><strong>A page without code</strong><p>Seven ready-made section types. Add, remove and reorder them, and preview before anyone sees it.</p></div>
+    <div class="feature gold"><strong>Your own form</strong><p>Nine field types, required or optional, with checks for email and phone numbers.</p></div>
+    <div class="feature teal"><strong>An honest seat counter</strong><p>Seats left are counted from real registrations. When a category fills up, sign-ups stop by themselves.</p></div>
+    <div class="feature pink"><strong>Control from one place</strong><p>Publish, pause registrations, cancel or delete an event whenever plans change.</p></div>
+    <div class="feature gold"><strong>Know who is coming</strong><p>Search and filter the participant list, open full details, and export everything to CSV.</p></div>
+    <div class="feature teal"><strong>A confirmation for everyone</strong><p>Each person gets a registration ID, a confirmation page and an email.</p></div>
+  </div>
+</section>
+
+<section class="audience">
+  <h2>Made for</h2>
+  <div class="chips-row">
+    <span>Hackathons</span><span>Workshops</span><span>Cultural nights</span><span>Sports days</span>
+    <span>Fresher parties</span><span>Guest talks</span><span>Club meetups</span><span>Webinars</span>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Got a date and a venue? That is enough to start.</h2>
+    <p>Create your account and have a shareable event page ready today.</p>
+  </div>
+  <a class="btn primary" href="/signup">Start your first event</a>
+</section>
+
+<section id="happening">
+  <h2>Happening soon</h2>
+  <% if (events.length === 0) { %>
+    <p class="empty">No public events yet. Published events will show up here.</p>
+  <% } else { %>
+    <div class="grid">
+      <% events.forEach(e => { %>
+        <a class="card event-card" href="/event/<%= e.slug %>">
+          <% if (e.banner) { %><img src="<%= e.banner %>" alt=""><% } %>
+          <div>
+            <strong><%= e.name %></strong>
+            <p class="muted"><%= h.formatDate(e.event_date) %>, <%= e.mode === 'online' ? 'Online' : e.venue %></p>
+            <p class="muted">by <%= e.org_name %></p>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>
