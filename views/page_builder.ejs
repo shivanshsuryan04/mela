@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+<%- include('partials/event_head', { step }) %>
+
+<div class="row wrap-row">
+  <a class="btn" href="/events/<%= event.id %>/preview" target="_blank">Preview page</a>
+</div>
+
+<h2>Look and feel</h2>
+<form method="post" action="/events/<%= event.id %>/page/appearance" enctype="multipart/form-data" class="card form">
+  <div class="field"><label for="headline">Page heading</label>
+    <input id="headline" name="headline" value="<%= event.headline || '' %>" placeholder="<%= event.name %>">
+    <small>Leave empty to use the event name.</small></div>
+  <div class="field"><label for="highlights">Highlights</label>
+    <textarea id="highlights" name="highlights" rows="3" placeholder="One highlight per line"><%= event.highlights || '' %></textarea></div>
+  <div class="three">
+    <div class="field"><label for="template">Layout</label>
+      <select id="template" name="template">
+        <option value="classic" <%= event.template === 'classic' ? 'selected' : '' %>>Classic (banner on top)</option>
+        <option value="bold" <%= event.template === 'bold' ? 'selected' : '' %>>Bold (colour block header)</option>
+      </select></div>
+    <div class="field"><label for="theme_color">Main colour</label>
+      <input id="theme_color" type="color" name="theme_color" value="<%= event.theme_color %>"></div>
+    <div class="field"><label for="font">Font</label>
+      <select id="font" name="font">
+        <option value="serif" <%= event.font === 'serif' ? 'selected' : '' %>>Serif</option>
+        <option value="sans" <%= event.font === 'sans' ? 'selected' : '' %>>Sans-serif</option>
+        <option value="mono" <%= event.font === 'mono' ? 'selected' : '' %>>Typewriter</option>
+      </select></div>
+  </div>
+  <div class="field"><label for="banner">Banner image</label>
+    <input id="banner" type="file" name="banner" accept="image/*">
+    <% if (event.banner) { %><img class="thumb" src="<%= event.banner %>" alt="Current banner"><% } %></div>
+  <button class="btn primary">Save appearance</button>
+</form>
+
+<h2>Sections</h2>
+<p class="muted">Sections appear on the page in this order. Empty sections are hidden from visitors.</p>
+
+<% sections.forEach((s, i) => { %>
+  <article class="card section-card" id="section-<%= s.id %>">
+    <div class="row between wrap-row">
+      <h3><%= i + 1 %>. <%= s.title %></h3>
+      <div class="row">
+        <form method="post" action="/events/<%= event.id %>/page/sections/<%= s.id %>/move">
+          <input type="hidden" name="dir" value="up"><button class="btn small" <%= i === 0 ? 'disabled' : '' %> title="Move up">Up</button></form>
+        <form method="post" action="/events/<%= event.id %>/page/sections/<%= s.id %>/move">
+          <input type="hidden" name="dir" value="down"><button class="btn small" <%= i === sections.length - 1 ? 'disabled' : '' %> title="Move down">Down</button></form>
+        <form method="post" action="/events/<%= event.id %>/page/sections/<%= s.id %>/delete" onsubmit="return confirm('Remove this section?')">
+          <button class="btn small danger">Remove</button></form>
+      </div>
+    </div>
+    <form method="post" action="/events/<%= event.id %>/page/sections/<%= s.id %>" enctype="multipart/form-data" class="form">
+      <div class="field"><label>Heading</label><input name="title" value="<%= s.title %>" required></div>
+      <div class="field"><label>Content</label>
+        <textarea name="body" rows="5"><%= s.body %></textarea>
+        <small><%= h.SECTION_TYPES[s.type].hint %></small></div>
+      <div class="field"><label>Image (optional)</label>
+        <input type="file" name="image" accept="image/*">
+        <% if (s.image) { %>
+          <img class="thumb" src="<%= s.image %>" alt="">
+          <label class="choice"><input type="checkbox" name="remove_image" value="1"> Remove this image</label>
+        <% } %></div>
+      <button class="btn">Save section</button>
+    </form>
+  </article>
+<% }) %>
+
+<form method="post" action="/events/<%= event.id %>/page/sections" class="card form add-row">
+  <div class="field"><label for="type">Add a section</label>
+    <select id="type" name="type">
+      <% Object.keys(h.SECTION_TYPES).forEach(t => { %><option value="<%= t %>"><%= h.SECTION_TYPES[t].title %></option><% }) %>
+    </select></div>
+  <button class="btn primary">Add section</button>
+</form>
+<%- include('partials/footer') %>
