@@ -1,0 +1,20 @@
+<% if (events.length === 0) { %>
+  <p class="empty"><%= empty %></p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>Date</th><th>Status</th><th>Registrations</th><th></th></tr></thead>
+      <tbody>
+        <% events.forEach(e => { %>
+          <tr>
+            <td><a href="/events/<%= e.id %>"><strong><%= e.name %></strong></a></td>
+            <td><%= h.formatDate(e.event_date) %></td>
+            <td><span class="badge <%= e.status %>"><%= e.status %></span></td>
+            <td><%= e.regs %></td>
+            <td><a href="/events/<%= e.id %>/participants">Participants</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
