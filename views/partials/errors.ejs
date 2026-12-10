@@ -1,0 +1,6 @@
+<% if (errors && errors.length) { %>
+  <div class="errors">
+    <strong>Please fix this before continuing:</strong>
+    <ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul>
+  </div>
+<% } %>

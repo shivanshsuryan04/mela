@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<div class="narrow">
+  <h1>Create your organization account</h1>
+  <p class="muted">One account per club, college or company. You can run as many events as you like.</p>
+  <%- include('partials/errors', { errors }) %>
+  <form method="post" action="/signup" enctype="multipart/form-data" class="card form">
+    <div class="field"><label for="name">Organization name</label>
+      <input id="name" name="name" value="<%= values.name || '' %>" required></div>
+    <div class="two">
+      <div class="field"><label for="email">Email</label>
+        <input id="email" type="email" name="email" value="<%= values.email || '' %>" required></div>
+      <div class="field"><label for="phone">Phone</label>
+        <input id="phone" type="tel" name="phone" value="<%= values.phone || '' %>" pattern="\+?[0-9\s\-]{10,15}" title="10 to 15 digits" required></div>
+    </div>
+    <div class="field"><label for="password">Password</label>
+      <input id="password" type="password" name="password" minlength="6" required>
+      <small>At least 6 characters</small></div>
+    <div class="field"><label for="logo">Logo (optional)</label>
+      <input id="logo" type="file" name="logo" accept="image/*"></div>
+    <div class="field"><label for="description">About your organization</label>
+      <textarea id="description" name="description" rows="3"><%= values.description || '' %></textarea></div>
+    <button class="btn primary">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="/login">Log in</a>.</p>
+</div>
+<%- include('partials/footer') %>
