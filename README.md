@@ -387,19 +387,6 @@ mela/
 - Searching a participant by phone number searches the saved answers text, so it is a simple text match.
 - SQLite and `uploads/` live on the server disk. See the next section.
 
-## Deployment notes
-
-The database and uploaded images are stored on disk. Choose a host that offers a **persistent volume** (for example Railway with a volume, or Render with a disk). On a host that wipes its disk on every deploy, data will reset.
-
-Set these in the host's environment settings: `SESSION_SECRET` (a long random string), `BASE_URL` (the live site address), and the `SMTP_*` values if you want real emails. Use `npm start` as the start command.
-
-## Live demo and video
-
-- Live site: *add the link here after deploying*
-- Demo video (3 to 5 minutes): *add the Loom or YouTube link here*
-
-The video walks through: organization sign-up, create event, build the landing page, build the form, set ticket categories, publish, register as a visitor, view participants and export.
-
 ---
 
 Made by **Shivansh Suryan** | [GitHub](https://github.com/shivanshsuryan04) | [LinkedIn](https://www.linkedin.com/in/shivanshsuryan04)
