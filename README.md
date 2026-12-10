@@ -387,7 +387,7 @@ mela/
 
 ## Demo video
 
-Watch the full walkthrough (about 4 minutes): [Mela demo video](https://drive.google.com/file/d/1cljA8ZDrNoMk5Q2zEXY0HYVpzOuXcDZ9/view?usp=sharing)
+Watch the full walkthrough (about 3 minutes): [Mela demo video](https://drive.google.com/file/d/1cljA8ZDrNoMk5Q2zEXY0HYVpzOuXcDZ9/view?usp=sharing)
 
 What the video shows, in order:
 
