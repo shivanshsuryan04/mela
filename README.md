@@ -1,43 +1,32 @@
-<div align="center">
-
-<img src="public/img/logo.svg" alt="Mela logo" width="90">
-
 # Mela
 
 **Event pages and free registrations for clubs, colleges and small organizations.**
 
 Create an event, build its public landing page without code, collect sign-ups with your own form, and manage every participant from one dashboard.
 
-![Node.js](https://img.shields.io/badge/Node.js-22+-339933?logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-database-003B57?logo=sqlite&logoColor=white)
-![EJS](https://img.shields.io/badge/EJS-templates-B4CA65)
-![License](https://img.shields.io/badge/status-assignment%20project-d6336c)
+**Built with:** Node.js, Express 4, SQLite (better-sqlite3), EJS templates, plain CSS
 
-[Live demo](#live-demo-and-video) | [Screenshots](#screenshots) | [Setup](#getting-started) | [Database](#database-design) | [Features](#features)
-
-</div>
+**Quick links:** [Setup](#getting-started) | [Features](#features) | [Database](#database-design) | [Security](#security) | [Live demo and video](#live-demo-and-video)
 
 ---
 
 ## Table of contents
 
 1. [About the project](#about-the-project)
-2. [Screenshots](#screenshots)
-3. [Features](#features)
-4. [Tech stack and why](#tech-stack-and-why)
-5. [How it works](#how-it-works)
-6. [Getting started](#getting-started)
-7. [Test credentials](#test-credentials)
-8. [Database design](#database-design)
-9. [Main routes](#main-routes)
-10. [Security](#security)
-11. [Project structure](#project-structure)
-12. [Assumptions](#assumptions)
-13. [Skipped features](#skipped-features)
-14. [Known issues](#known-issues)
-15. [Deployment notes](#deployment-notes)
-16. [Live demo and video](#live-demo-and-video)
+2. [Features](#features)
+3. [Tech stack and why](#tech-stack-and-why)
+4. [How it works](#how-it-works)
+5. [Getting started](#getting-started)
+6. [Test credentials](#test-credentials)
+7. [Database design](#database-design)
+8. [Main routes](#main-routes)
+9. [Security](#security)
+10. [Project structure](#project-structure)
+11. [Assumptions](#assumptions)
+12. [Skipped features](#skipped-features)
+13. [Known issues](#known-issues)
+14. [Deployment notes](#deployment-notes)
+15. [Live demo and video](#live-demo-and-video)
 
 ---
 
@@ -48,28 +37,6 @@ Mela (Hindi for a fair or festival) is a full-stack web app built for the Addon 
 Organizations sign up, create events, design a public page for each event, decide which questions the registration form asks, set ticket categories with seat limits, and publish a shareable link. Visitors open the link without logging in, fill the form, pick a ticket and get a registration ID, a confirmation page and an email. All registrations are free, so there is no payment gateway.
 
 I chose a small feature set that works end to end over a large one that breaks. Modules 1 to 9 of the assignment are complete.
-
-## Screenshots
-
-| Home | Organizer dashboard |
-| --- | --- |
-| ![Home page](docs/screenshots/01-home.png) | ![Dashboard](docs/screenshots/02-dashboard.png) |
-
-| Landing page builder | Registration form builder |
-| --- | --- |
-| ![Page builder](docs/screenshots/03-page-builder.png) | ![Form builder](docs/screenshots/04-form-builder.png) |
-
-| Ticket categories and limits | Event overview and publishing |
-| --- | --- |
-| ![Tickets](docs/screenshots/05-tickets.png) | ![Event overview](docs/screenshots/08-event-overview.png) |
-
-| Public event page | Confirmation page |
-| --- | --- |
-| ![Public page](docs/screenshots/06-public-page.png) | ![Confirmation](docs/screenshots/07-confirmation.png) |
-
-| Participants, search and export | Mobile view |
-| --- | --- |
-| ![Participants](docs/screenshots/09-participants.png) | <img src="docs/screenshots/10-mobile-public-page.png" width="260" alt="Mobile public page"> |
 
 ## Features
 
@@ -384,7 +351,6 @@ mela/
 │   ├── css/style.css    The only stylesheet
 │   ├── js/app.js        Submit button loading state (the only browser script)
 │   └── img/             Logo and favicon
-├── docs/screenshots/    Images used in this README
 └── uploads/             Uploaded images (ignored by git)
 ```
 
@@ -436,8 +402,4 @@ The video walks through: organization sign-up, create event, build the landing p
 
 ---
 
-<div align="center">
-
 Made by **Your Name** | [GitHub](https://github.com/your-username) | [LinkedIn](https://www.linkedin.com/in/your-profile)
-
-</div>
