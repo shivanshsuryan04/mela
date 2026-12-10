@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+<%- include('partials/event_head', { step }) %>
+
+<p class="muted">Every visitor is always asked for a full name and an email address. Add the other questions you need.</p>
+<%- include('partials/errors', { errors }) %>
+
+<h2>Your form</h2>
+<% if (fields.length === 0) { %>
+  <p class="empty">No extra questions yet. Add one below.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Question</th><th>Type</th><th>Required</th><th></th></tr></thead>
+      <tbody>
+        <% fields.forEach((f, i) => { %>
+          <tr>
+            <td><strong><%= f.label %></strong>
+              <% if (f.options) { %><br><small class="muted"><%= h.optionsOf(f).join(', ') %></small><% } %></td>
+            <td><%= h.FIELD_TYPES[f.type] %></td>
+            <td>
+              <form method="post" action="/events/<%= event.id %>/form/fields/<%= f.id %>/required">
+                <button class="link-btn"><%= f.required ? 'Required' : 'Optional' %></button></form>
+            </td>
+            <td class="row">
+              <form method="post" action="/events/<%= event.id %>/form/fields/<%= f.id %>/move"><input type="hidden" name="dir" value="up"><button class="btn small" <%= i === 0 ? 'disabled' : '' %>>Up</button></form>
+              <form method="post" action="/events/<%= event.id %>/form/fields/<%= f.id %>/move"><input type="hidden" name="dir" value="down"><button class="btn small" <%= i === fields.length - 1 ? 'disabled' : '' %>>Down</button></form>
+              <form method="post" action="/events/<%= event.id %>/form/fields/<%= f.id %>/delete"><button class="btn small danger">Remove</button></form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<h2>Quick add</h2>
+<form method="post" action="/events/<%= event.id %>/form/fields/preset" class="row wrap-row">
+  <% Object.keys(h.PRESETS).forEach(key => { %>
+    <button class="btn small" name="preset" value="<%= key %>">+ <%= h.PRESETS[key].label %></button>
+  <% }) %>
+</form>
+
+<h2>Add your own question</h2>
+<form method="post" action="/events/<%= event.id %>/form/fields" class="card form">
+  <div class="two">
+    <div class="field"><label for="label">Question</label>
+      <input id="label" name="label" value="<%= values.label || '' %>" required></div>
+    <div class="field"><label for="type">Answer type</label>
+      <select id="type" name="type">
+        <% Object.keys(h.FIELD_TYPES).forEach(t => { %><option value="<%= t %>" <%= values.type === t ? 'selected' : '' %>><%= h.FIELD_TYPES[t] %></option><% }) %>
+      </select></div>
+  </div>
+  <div class="field"><label for="options">Options</label>
+    <input id="options" name="options" value="<%= values.options || '' %>" placeholder="Separate with commas, e.g. Vegetarian, Vegan, No preference">
+    <small>Only used for dropdowns, radio buttons and checkboxes.</small></div>
+  <label class="choice"><input type="checkbox" name="required" value="1" <%= values.required ? 'checked' : '' %>> Visitors must answer this</label>
+  <button class="btn primary">Add question</button>
+</form>
+<%- include('partials/footer') %>
