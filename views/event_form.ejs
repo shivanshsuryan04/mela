@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<% if (mode === 'edit') { %>
+  <%- include('partials/event_head', { step }) %>
+<% } else { %>
+  <h1>Create an event</h1>
+  <p class="muted">Start with the basics. Next you will build the landing page, the form and the tickets.</p>
+<% } %>
+
+<%- include('partials/errors', { errors }) %>
+
+<form method="post" action="<%= mode === 'create' ? '/events' : '/events/' + event.id + '/edit' %>" enctype="multipart/form-data" class="card form">
+  <div class="field"><label for="name">Event name</label>
+    <input id="name" name="name" value="<%= values.name || '' %>" required></div>
+
+  <div class="field"><label for="description">Description</label>
+    <textarea id="description" name="description" rows="4" required><%= values.description || '' %></textarea></div>
+
+  <div class="two">
+    <div class="field"><label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Select one</option>
+        <% h.CATEGORIES.forEach(c => { %><option <%= values.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+      </select></div>
+    <div class="field"><label>Mode</label>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="mode" value="offline" <%= values.mode !== 'online' ? 'checked' : '' %>> Offline</label>
+        <label class="choice"><input type="radio" name="mode" value="online" <%= values.mode === 'online' ? 'checked' : '' %>> Online</label>
+      </div></div>
+  </div>
+
+  <div class="three">
+    <div class="field"><label for="event_date">Date</label>
+      <input id="event_date" type="date" name="event_date" value="<%= values.event_date || '' %>" required></div>
+    <div class="field"><label for="start_time">Starts at</label>
+      <input id="start_time" type="time" name="start_time" value="<%= values.start_time || '' %>" required></div>
+    <div class="field"><label for="end_time">Ends at</label>
+      <input id="end_time" type="time" name="end_time" value="<%= values.end_time || '' %>" required></div>
+  </div>
+
+  <div class="field"><label for="venue">Venue or meeting link</label>
+    <input id="venue" name="venue" value="<%= values.venue || '' %>" required></div>
+
+  <div class="two">
+    <div class="field"><label for="organizer_name">Organizer name</label>
+      <input id="organizer_name" name="organizer_name" value="<%= values.organizer_name || (org ? org.name : '') %>" required></div>
+    <div class="field"><label for="contact_email">Contact email</label>
+      <input id="contact_email" type="email" name="contact_email" value="<%= values.contact_email || '' %>" required></div>
+  </div>
+
+  <div class="field"><label for="contact_phone">Contact phone (optional)</label>
+    <input id="contact_phone" type="tel" name="contact_phone" value="<%= values.contact_phone || '' %>" pattern="\+?[0-9\s\-]{10,15}" title="10 to 15 digits"></div>
+
+  <div class="two">
+    <div class="field"><label for="banner">Event banner</label>
+      <input id="banner" type="file" name="banner" accept="image/*">
+      <% if (values.banner) { %><small>A banner is already uploaded. Choose a file only to replace it.</small><% } %></div>
+    <div class="field"><label for="logo">Event logo</label>
+      <input id="logo" type="file" name="logo" accept="image/*">
+      <% if (values.logo) { %><small>A logo is already uploaded. Choose a file only to replace it.</small><% } %></div>
+  </div>
+
+  <button class="btn primary"><%= mode === 'create' ? 'Save and build the page' : 'Save changes' %></button>
+</form>
+<%- include('partials/footer') %>
