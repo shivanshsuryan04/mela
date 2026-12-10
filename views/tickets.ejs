@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<%- include('partials/event_head', { step }) %>
+
+<h2>Ticket categories</h2>
+<p class="muted">All tickets are free. Categories decide who registers and how many seats each group gets.</p>
+
+<% seats.tickets.forEach(t => { %>
+  <div class="card ticket-row">
+    <form method="post" action="/events/<%= event.id %>/tickets/<%= t.id %>" class="inline-form">
+      <div class="field"><label>Name</label><input name="name" value="<%= t.name %>" required></div>
+      <div class="field"><label>Quantity</label><input type="number" name="quantity" min="1" value="<%= t.quantity %>" required></div>
+      <button class="btn">Save</button>
+    </form>
+    <div class="row between">
+      <span class="muted"><%= t.sold %> registered, <%= t.available %> left</span>
+      <form method="post" action="/events/<%= event.id %>/tickets/<%= t.id %>/delete" onsubmit="return confirm('Delete this ticket category?')">
+        <button class="btn small danger">Delete</button></form>
+    </div>
+  </div>
+<% }) %>
+<% if (seats.tickets.length === 0) { %><p class="empty">No ticket categories. Visitors cannot register until you add one.</p><% } %>
+
+<form method="post" action="/events/<%= event.id %>/tickets" class="card inline-form">
+  <div class="field"><label for="tname">New category</label><input id="tname" name="name" placeholder="Student Pass" required></div>
+  <div class="field"><label for="tqty">Quantity</label><input id="tqty" type="number" name="quantity" min="1" value="50" required></div>
+  <button class="btn primary">Add category</button>
+</form>
+
+<h2>Limits and dates</h2>
+<form method="post" action="/events/<%= event.id %>/tickets/limits" class="card form">
+  <div class="field"><label for="max">Maximum registrations for the whole event</label>
+    <input id="max" type="number" name="max_registrations" min="1" value="<%= event.max_registrations || '' %>" placeholder="Leave empty for no cap">
+    <small>Registrations stop when this number or any category's quantity is reached.</small></div>
+  <div class="two">
+    <div class="field"><label for="reg_start">Registrations open on</label>
+      <input id="reg_start" type="date" name="reg_start" value="<%= event.reg_start || '' %>"></div>
+    <div class="field"><label for="reg_end">Registrations close on</label>
+      <input id="reg_end" type="date" name="reg_end" value="<%= event.reg_end || '' %>"></div>
+  </div>
+  <button class="btn primary">Save limits</button>
+</form>
+<p><a class="btn" href="/events/<%= event.id %>">Next: publish</a></p>
+<%- include('partials/footer') %>
